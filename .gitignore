@@ -1,0 +1,13 @@
+# Local Claude test workspace state
+.claude/
+
+# Synthetic and disabled local test skills
+skills_disible/
+
+# Generated routing state
+**/.claude/skill-router/routing/
+**/routing/
+skill-router.config.json
+
+# Local editor and OS files
+.DS_Store

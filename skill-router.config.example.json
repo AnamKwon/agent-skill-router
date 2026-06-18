@@ -1,0 +1,5 @@
+{
+  "leafRoots": [".claude/skill-leaves"],
+  "exposedSkillRoot": ".claude/skills",
+  "routingRoot": ".claude/skill-router/routing"
+}
