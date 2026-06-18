@@ -140,7 +140,7 @@ function escapeRegExp(value) {
 }
 
 function sectionBullets(text, section, limit = 4) {
-  const pattern = new RegExp(`^## ${escapeRegExp(section)}\\n(?<body>[\\s\\S]*?)(?=^## |$)`, "m");
+  const pattern = new RegExp(`(?:^|\\n)## ${escapeRegExp(section)}\\n(?<body>[\\s\\S]*?)(?=\\n## |$)`);
   const match = text.match(pattern);
   if (!match?.groups?.body) return [];
   const bullets = [];
