@@ -1,0 +1,8 @@
+{
+  "name": "skill-router",
+  "version": "0.1.5",
+  "description": "Skill routing plugin that exposes category routers, keeps leaf skills in a hidden library, and organizes new skills through agent-authored routing plans.",
+  "author": {
+    "name": "AnamKwon"
+  }
+}

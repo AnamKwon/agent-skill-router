@@ -1,0 +1,22 @@
+{
+  "name": "skill-router",
+  "owner": {
+    "name": "AnamKwon"
+  },
+  "metadata": {
+    "description": "Marketplace for the Skill Router multi-agent plugin.",
+    "version": "0.1.5"
+  },
+  "plugins": [
+    {
+      "name": "skill-router",
+      "source": "./plugins/skill-router",
+      "description": "Route large skill libraries through category router skills and organize new skills via agent-authored routing plans.",
+      "version": "0.1.5",
+      "author": {
+        "name": "AnamKwon"
+      },
+      "category": "workflow"
+    }
+  ]
+}
