@@ -1,0 +1,16 @@
+{
+  "description": "Move newly added exposed skills into the leaf library, then refresh compact inventory and routing inbox. This hook does not classify skills.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT:-plugins/skill-router}/scripts/skill-router.mjs\" inbox"
+          }
+        ]
+      }
+    ]
+  }
+}
