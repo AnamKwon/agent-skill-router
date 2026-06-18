@@ -1,0 +1,42 @@
+description = "Refresh a compact skill inventory and organize local skills into category routers."
+prompt = """
+Organize the current workspace's local skill library with Skill Router.
+
+Use the repository-local script:
+
+```bash
+node scripts/skill-router.mjs scan
+```
+
+Then read the configured routing root files:
+
+1. `routing-review.md`
+2. `skill-inventory.json`
+3. `routing-index.json`, if it exists
+4. Existing exposed category router `SKILL.md` files
+
+Do not classify by keyword alone. Classify by workflow force, stop conditions,
+and intended agent behavior. BM25 or token-overlap similarity is only a
+read-priority hint. Read a leaf `SKILL.md` body only when `routing-review.md`
+marks it under `Needs Body Review`, compact metadata is ambiguous, or changing a
+category boundary requires body evidence.
+
+If existing categories are sufficient, write a complete `routing-plan.json`
+under the configured routing root. If they are not sufficient, create a new
+category only when existing categories would need mismatched special cases or
+vague avoidance rules. Never create misc, general, or other.
+
+After writing the plan, run:
+
+```bash
+node scripts/skill-router.mjs apply
+node scripts/skill-router.mjs scan
+node scripts/skill-router.mjs validate
+```
+
+Report categories changed, skills moved or newly assigned, new categories and
+why they were needed, and validation results.
+
+User request or extra constraints:
+{{args}}
+"""
