@@ -4,8 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
-const PLUGIN_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const PLUGIN_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SIMILARITY_TOP_K = 4;
 const BM25_BODY_REVIEW_THRESHOLD = 5;
 const TOKEN_OVERLAP_REVIEW_THRESHOLD = 4;
