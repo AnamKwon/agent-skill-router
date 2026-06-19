@@ -11,3 +11,6 @@ skill-router.config.json
 
 # Local editor and OS files
 .DS_Store
+
+# Local benchmark harness and results (not shipped)
+bench/
