@@ -12,10 +12,10 @@ closer read.
 
 ## When this helps
 
-The router's resident cost is roughly constant (only the category descriptions
-stay in context); a flat skill library's resident cost grows with the number of
-skills. So the router pays off in proportion to library size and to how the host
-loads skills. Benchmarked on the Claude Code CLI (see `bench/`):
+The router is a **resident-context optimization**: its cost is roughly constant
+(only the category descriptions stay in context), while a flat skill library's
+resident cost grows ~10 tokens per skill. So it pays off in proportion to library
+size and to how the host loads skills. Benchmarked on the Claude Code CLI:
 
 | flat library | resident tokens | router saving / turn |
 | --- | --- | --- |
@@ -24,15 +24,15 @@ loads skills. Benchmarked on the Claude Code CLI (see `bench/`):
 | ~700 skills | ~21.2k | ~38% |
 
 - **Use the router for large libraries (hundreds to thousands of skills), long
-  multi-turn sessions, or hosts that load full skill bodies into context.** In
-  those cases the constant-cost router clearly beats a linearly-growing flat list.
-- **For a small library on a host that already lazy-loads skill bodies (like
-  Claude Code), the native skill system is usually enough** — below a few hundred
-  short-description skills the per-turn saving (~8%) is offset by the extra
-  routing step (invoke router, then read the leaf). The router is then mostly a
-  curation/disambiguation aid, not a token win.
+  multi-turn sessions, or hosts that load full skill bodies into context.** There
+  the constant-cost router clearly beats a linearly-growing flat list on tokens.
+- **It is a token trade, not an accuracy win.** In testing, flat selection
+  matched or beat routing (100% vs 85% at 600 distinct skills; a capable model
+  finds the right skill in a large flat list, and the router's extra
+  category-mapping step can mis-route). Below a few hundred skills on a
+  lazy-loading host (Claude Code) the native skill system is usually enough.
 
-See `docs/benchmark-findings.md` for the full methodology and the accuracy/token results.
+See `docs/benchmark-findings.md` for the full methodology and results.
 
 ## Repository Layout
 

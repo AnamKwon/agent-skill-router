@@ -65,14 +65,39 @@ grows and near-duplicate skills multiply:
   PR/ticket/alert queue" tasks being pulled in by the word "triage"; verified
   fixing a PR-triage task that had mis-routed to `cross-cutting-triage`.
 
-## 5. Open question
+## 5. Scale accuracy: routing does not rescue selection
 
-Whether the router's **selection accuracy** advantage (not just tokens) emerges
-at scale — flat selection degrading among many near-duplicate descriptions while
-routing holds — needs a large library of genuinely distinct, labeled skills to
-test cleanly. Synthetic duplicates have identical descriptions and make labels
-ambiguous, so that experiment requires a real large skill set.
+Tested on a generated library of **600 distinct skills** (30 domains × 20
+concerns, every description unique), 20 labeled tasks, sonnet:
+
+| arm | skills in context | leaf accuracy | resident tokens | total / task |
+| --- | --- | --- | --- | --- |
+| flat (600) | 614 | **100%** (20/20) | 19,068 | 51,525 |
+| router (10) | 24 | **85%** (17/20) | 15,014 | 59,313 |
+
+This **refutes** the "flat selection degrades at scale" hypothesis: with
+distinct descriptions a capable model matched the exact skill among 600
+perfectly. The router was *worse* (85%) — its three misses were all
+category-abstraction errors (config-trim → ambiguity, flaky-test →
+failure-diagnosis, infra-review → safe-delivery) that direct matching never
+makes. Routing trims resident tokens (−21% here) but **adds** a mis-routing
+opportunity; it does not improve selection.
+
+Caveat: the synthetic descriptions are clean and the task scenarios share
+concern vocabulary with them, which favors flat matching — so this shows flat
+*can* scale, not that it always will. The one regime where routing might still
+win on accuracy — a library of genuinely **overlapping/confusable**
+descriptions where flat matching itself fails — remains untested.
+
+## Bottom line
+
+The router is a **resident-token optimization that scales with library size**,
+paid for with a small selection-accuracy cost and a per-task routing step. It
+does **not** improve which skill gets chosen in any regime tested (173 real or
+600 distinct synthetic). Reach for it when a large library makes resident
+context the binding constraint, or on hosts that eagerly load skill bodies —
+not as a way to make selection more accurate.
 
 Numbers are CLI-reported subscription tokens (haiku for the scaling sweep,
-sonnet for the accuracy run); treat them as consistent relative measures, not
+sonnet for the accuracy runs); treat them as consistent relative measures, not
 billing.
