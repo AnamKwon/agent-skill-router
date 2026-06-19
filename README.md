@@ -10,6 +10,30 @@ and body-review queue; the coding agent writes the final category routing plan.
 BM25 and token overlap are used only to decide which skill bodies deserve a
 closer read.
 
+## When this helps
+
+The router's resident cost is roughly constant (only the category descriptions
+stay in context); a flat skill library's resident cost grows with the number of
+skills. So the router pays off in proportion to library size and to how the host
+loads skills. Benchmarked on the Claude Code CLI (see `bench/`):
+
+| flat library | resident tokens | router saving / turn |
+| --- | --- | --- |
+| ~170 skills | ~14.4k | ~8% |
+| ~350 skills | ~16.7k | ~21% |
+| ~700 skills | ~21.2k | ~38% |
+
+- **Use the router for large libraries (hundreds to thousands of skills), long
+  multi-turn sessions, or hosts that load full skill bodies into context.** In
+  those cases the constant-cost router clearly beats a linearly-growing flat list.
+- **For a small library on a host that already lazy-loads skill bodies (like
+  Claude Code), the native skill system is usually enough** — below a few hundred
+  short-description skills the per-turn saving (~8%) is offset by the extra
+  routing step (invoke router, then read the leaf). The router is then mostly a
+  curation/disambiguation aid, not a token win.
+
+See `docs/benchmark-findings.md` for the full methodology and the accuracy/token results.
+
 ## Repository Layout
 
 - `scripts/skill-router.mjs`: shared CLI entrypoint.
